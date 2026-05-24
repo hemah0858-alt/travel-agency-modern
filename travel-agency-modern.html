@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderlustTravel - Modern Travel Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --dark-color: #2d3436;
+            --light-color: #f8f9fa;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 2px solid #f0f0f0;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #2d3436;
+            transition: all 0.3s;
+            padding: 0;
+            position: relative;
+        }
+
+        .nav-links button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        .nav-links button:hover {
+            color: #ff6b6b;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-1);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: slideUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 1400px;
+            margin: -2rem auto 0;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: transparent;
+            color: #2d3436;
+        }
+
+        .search-box input::placeholder {
+            color: #bdc3c7;
+        }
+
+        .btn-primary {
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            padding: 0.85rem 2.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Destinations Grid */
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #2d3436;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-2);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-image-container {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            position: relative;
+            transition: transform 0.4s;
+        }
+
+        .destination-card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .destination-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            padding: 0.6rem 1rem;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .star {
+            color: #ffd700;
+        }
+
+        .card-content {
+            padding: 1.8rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d3436;
+            margin: 0;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #636e72;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 13px;
+            color: #95a5a6;
+            margin-bottom: 1.2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .highlights {
+            margin-bottom: 1.2rem;
+        }
+
+        .highlights-label {
+            font-size: 12px;
+            color: #95a5a6;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .highlight-tags {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .highlight-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-select {
+            background: var(--gradient-3);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 172, 254, 0.4);
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .testimonials-section .section-title {
+            color: white;
+        }
+
+        .testimonials-section .section-title::after {
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            color: #2d3436;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonial-avatar {
+            font-size: 48px;
+            line-height: 1;
+        }
+
+        .testimonial-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+            color: #2d3436;
+        }
+
+        .testimonial-info p {
+            font-size: 13px;
+            color: #95a5a6;
+            margin: 0;
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: #636e72;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Tabs */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Bookings Tab */
+        .bookings-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 4rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            color: #bdc3c7;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            color: #636e72;
+            margin-bottom: 2rem;
+        }
+
+        .booking-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--gradient-2);
+        }
+
+        .booking-field-label {
+            font-size: 12px;
+            color: #95a5a6;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-field-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3436;
+        }
+
+        /* Contact Tab */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 5px solid transparent;
+            border-image: var(--gradient-2) 1;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #2d3436;
+        }
+
+        .contact-card p {
+            font-size: 15px;
+            color: #636e72;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2d3436;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #bdc3c7;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #2d3436;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: #2d3436;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 10px;
+            border: 2px solid #f0f0f0;
+            font-size: 15px;
+            background-color: white;
+            color: #2d3436;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2d3436;
+            border: 2px solid #f0f0f0;
+            padding: 0.9rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #bdc3c7;
+            background: #f8f9fa;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane"></i> WanderlustTravel
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-tab="destinations">
+                    <i class="fas fa-globe"></i> Destinations
+                </button>
+                <button class="nav-btn" data-tab="bookings">
+                    <i class="fas fa-bookmark"></i> My Bookings (<span id="booking-count">0</span>)
+                </button>
+                <button class="nav-btn" data-tab="contact">
+                    <i class="fas fa-phone"></i> Contact
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Destinations Tab -->
+    <div id="destinations-tab" class="tab-content active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-compass"></i> Explore the World</h1>
+                <p>Discover amazing destinations and create unforgettable memories</p>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search" style="color: #95a5a6;"></i>
+                    <input type="text" id="search-input" placeholder="Search destinations..." />
+                </div>
+                <button class="btn-primary" onclick="openBookingModal()">
+                    <i class="fas fa-calendar-alt"></i> Book Now
+                </button>
+            </div>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div class="container">
+            <h2 class="section-title">Featured Destinations</h2>
+            <div id="destinations-grid" class="destinations-grid"></div>
+
+            <!-- Testimonials Section -->
+            <div class="testimonials-section">
+                <h2 class="section-title">What Our Travelers Say</h2>
+                <div id="testimonials-grid" class="testimonials-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings Tab -->
+    <div id="bookings-tab" class="tab-content">
+        <div class="bookings-section">
+            <h2 class="section-title">My Bookings</h2>
+            <div id="bookings-content"></div>
+        </div>
+    </div>
+
+    <!-- Contact Tab -->
+    <div id="contact-tab" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>info@wanderlusttravel.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Address</h3>
+                    <p>123 Travel Street, NYC 10001</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🕐</div>
+                    <h3>Hours</h3>
+                    <p>Mon - Fri: 9AM - 6PM EST</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>Live Chat</h3>
+                    <p>Available 24/7 for support</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✈️</div>
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for exclusive deals</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-suitcase-rolling"></i> Book Your Trip</h3>
+                <button class="modal-close" onclick="closeBookingModal()">×</button>
+            </div>
+
+            <div>
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-map-marker-alt"></i> Destination</label>
+                    <select id="modal-destination" class="form-select">
+                        <option value="">Select a destination</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-calendar-check"></i> Start Date</label>
+                        <input type="date" id="modal-start-date" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-calendar-times"></i> End Date</label>
+                        <input type="date" id="modal-end-date" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-users"></i> Number of Travelers</label>
+                    <select id="modal-travelers" class="form-select">
+                        <option value="1">1 person</option>
+                        <option value="2" selected>2 people</option>
+                        <option value="3">3 people</option>
+                        <option value="4">4 people</option>
+                        <option value="5">5 people</option>
+                        <option value="6">6 people</option>
+                    </select>
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="btn-secondary" onclick="closeBookingModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="btn-primary" onclick="confirmBooking()">
+                        <i class="fas fa-check"></i> Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p><i class="fas fa-copyright"></i> 2024 WanderlustTravel. All rights reserved. | Making the world your home, one trip at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data with realistic image URLs (using unsplash)
+        const destinations = [
+            {
+    id: 1,
+    name: 'Paris, France',
+    image: "src/assets/paris.jpg",
+    price: '$1,299',
+    rating: 4.8,
+    description: 'Experience the city of love with iconic landmarks and world-class cuisine.',
+    duration: '5 days',
+    highlights: ['Eiffel Tower', 'Louvre Museum', 'Café Culture']
+},
+            {
+                id: 2,
+                name: 'Tokyo, Japan',
+                image: "src/assets/Tokiyo.jpg",
+                price: '$1,599',
+                rating: 4.9,
+                description: 'Discover ancient temples blended with cutting-edge modern technology. A perfect blend of tradition and innovation.',
+                duration: '6 days',
+                highlights: ['Senso-ji Temple', 'Shibuya Crossing', 'Mount Fuji']
+            },
+            {
+                id: 3,
+                name: 'Bali, Indonesia',
+                image:"src/assets/bali.jpg",
+                price: '$899',
+                rating: 4.7,
+                description: 'Relax on pristine beaches surrounded by tropical paradise. Perfect for beach lovers and adventure seekers.',
+                duration: '4 days',
+                highlights: ['Ubud Rice Terraces', 'Beach Resorts', 'Temple Exploration']
+            },
+            {
+                id: 4,
+                name: 'New York, USA',
+                image: "src/assets/newyork.jpg",
+                price: '$1,199',
+                rating: 4.6,
+                description: 'The city that never sleeps with endless entertainment and culture. Experience Broadway and iconic landmarks.',
+                duration: '5 days',
+                highlights: ['Times Square', 'Broadway Shows', 'Central Park']
+            },
+            {
+                id: 5,
+                name: 'Barcelona, Spain',
+                image: "src/assets/spain.jpg",
+                price: '$999',
+                rating: 4.8,
+                description: 'Explore Gaudí\'s masterpieces and vibrant Mediterranean culture. A colorful city full of art and architecture.',
+                duration: '4 days',
+                highlights: ['Sagrada Familia', 'Park Güell', 'Las Ramblas']
+            },
+            {
+                id: 6,
+                name: 'Dubai, UAE',
+                image: "src/assets/dubai.jpg",
+                price: '$1,399',
+                rating: 4.7,
+                description: 'Luxury shopping and desert adventures in a futuristic oasis. Experience modern architecture and luxury.',
+                duration: '5 days',
+                highlights: ['Burj Khalifa', 'Desert Safari', 'Palm Jumeirah']
+            },
+            {
+                id: 7,
+                name: 'Santorini, Greece',
+                image: "src/assets/Greece.jpg",
+                price: '$1,099',
+                rating: 4.9,
+                description: 'Stunning sunsets and white-washed buildings overlooking the Aegean Sea. Romantic and breathtaking.',
+                duration: '4 days',
+                highlights: ['Blue Dome Churches', 'Caldera Views', 'Wine Tasting']
+            },
+            {
+                id: 8,
+                name: 'Maldives',
+                image: "src/assets/maldives.jpg",
+                price: '$1,499',
+                rating: 4.8,
+                description: 'Crystal clear waters and overwater bungalows. Perfect for honeymoons and tropical getaways.',
+                duration: '5 days',
+                highlights: ['Coral Reefs', 'Overwater Villas', 'Water Sports']
+            }
+        ];
+
+        const testimonials = [
+            {
+                name: 'Sarah Johnson',
+                destination: 'Paris, France',
+                rating: 5,
+                text: 'The best trip of my life! Every detail was perfectly planned. The accommodations were luxurious and the guides were amazing!',
+                image: '👩'
+            },
+            {
+                name: 'Michael Chen',
+                destination: 'Tokyo, Japan',
+                rating: 5,
+                text: 'Amazing experience from start to finish. The guides were knowledgeable, friendly, and made the trip unforgettable.',
+                image: '👨'
+            },
+            {
+                name: 'Emma Wilson',
+                destination: 'Bali, Indonesia',
+                rating: 5,
+                text: 'Beautiful destination with great value for money. Highly recommend for anyone looking for a tropical paradise experience!',
+                image: '👩‍🦰'
+            },
+            {
+                name: 'James Rodriguez',
+                destination: 'Barcelona, Spain',
+                rating: 5,
+                text: 'Perfect blend of culture, history, and modern city vibes. The itinerary was well-planned and paced perfectly.',
+                image: '👨‍💼'
+            }
+        ];
+
+        let bookings = [];
+
+        // Initialize
+        function init() {
+            renderDestinations();
+            renderTestimonials();
+            populateModal();
+            setupEventListeners();
+        }
+
+        // Render Destinations
+        function renderDestinations(filter = '') {
+            const grid = document.getElementById('destinations-grid');
+            const filtered = destinations.filter(d =>
+                d.name.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            grid.innerHTML = filtered.map(dest => `
+                <div class="destination-card">
+                    <div class="card-image-container">
+                       <div class="card-image">
+   <img src="${dest.image}" 
+        alt="${dest.name}"
+        style="width:100%;height:100%;object-fit:cover;">
+</div>
+                        <div class="rating-badge">
+                            <span class="star">★</span>
+                            <span>${dest.rating}</span>
+                        </div>
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>${dest.name}</h3>
+                        </div>
+                        <p class="card-description">${dest.description}</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${dest.duration}</span>
+                            </div>
+                        </div>
+                        <div class="highlights">
+                            <div class="highlights-label">Highlights</div>
+                            <div class="highlight-tags">
+                                ${dest.highlights.map(h => `<span class="highlight-tag">${h}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">${dest.price}</span>
+                            <button class="btn-select" onclick="selectDestination('${dest.name}')">
+                                <i class="fas fa-arrow-right"></i> Explore
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Testimonials
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonials-grid');
+            grid.innerHTML = testimonials.map(t => `
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">${t.image}</div>
+                        <div class="testimonial-info">
+                            <h4>${t.name}</h4>
+                            <p><i class="fas fa-map-marker-alt"></i> ${t.destination}</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        ${Array(t.rating).fill('★').map(s => `<span class="star">${s}</span>`).join('')}
+                    </div>
+                    <p class="testimonial-text">"${t.text}"</p>
+                </div>
+            `).join('');
+        }
+
+        // Populate Modal
+        function populateModal() {
+            const select = document.getElementById('modal-destination');
+            select.innerHTML = '<option value="">Select a destination</option>' +
+                destinations.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.dataset.tab;
+                    switchTab(tab);
+                });
+            });
+
+            document.getElementById('search-input').addEventListener('input', function(e) {
+                renderDestinations(e.target.value);
+            });
+        }
+
+        // Switch Tab
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tab + '-tab').classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+            if (tab === 'bookings') {
+                renderBookings();
+            }
+        }
+
+        // Select Destination
+        function selectDestination(name) {
+            document.getElementById('modal-destination').value = name;
+            openBookingModal();
+        }
+
+        // Modal Functions
+        function openBookingModal() {
+            document.getElementById('booking-modal').classList.add('show');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.remove('show');
+        }
+
+        function confirmBooking() {
+            const destination = document.getElementById('modal-destination').value;
+            const startDate = document.getElementById('modal-start-date').value;
+            const endDate = document.getElementById('modal-end-date').value;
+            const travelers = document.getElementById('modal-travelers').value;
+
+            if (destination && startDate && endDate) {
+                bookings.push({
+                    id: Date.now(),
+                    destination,
+                    startDate,
+                    endDate,
+                    travelers
+                });
+
+                document.getElementById('modal-destination').value = '';
+                document.getElementById('modal-start-date').value = '';
+                document.getElementById('modal-end-date').value = '';
+                document.getElementById('modal-travelers').value = '2';
+
+                closeBookingModal();
+                document.getElementById('booking-count').textContent = bookings.length;
+                alert('✓ Booking confirmed! Check your email for details.');
+            } else {
+                alert('⚠️ Please fill in all fields');
+            }
+        }
+
+        // Render Bookings
+        function renderBookings() {
+            const content = document.getElementById('bookings-content');
+            if (bookings.length === 0) {
+                content.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No bookings yet. Start planning your next adventure!</p>
+                        <button class="btn-primary" onclick="switchTab('destinations')">
+                            <i class="fas fa-map"></i> Browse Destinations
+                        </button>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = bookings.map(b => `
+                    <div class="booking-item">
+                        <div>
+                            <div class="booking-field-label"><i class="fas fa-location-dot"></i> Destination</div>
+                            <div class="booking-field-value">${b.destination}</div>
+                        </div>
+                        <div>
+                            <div class="booking-field-label"><i class="fas fa-calendar"></i> Travel Dates</div>
+                            <div class="booking-field-value">${b.startDate} to ${b.endDate}</div>
+                        </div>
+                        <div>
+                            <div class="booking-field-label"><i class="fas fa-user-group"></i> Travelers</div>
+                            <div class="booking-field-value">${b.travelers} ${b.travelers === '1' ? 'person' : 'people'}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('booking-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
